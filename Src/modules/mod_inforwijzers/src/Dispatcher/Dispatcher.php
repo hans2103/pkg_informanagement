@@ -65,13 +65,19 @@ final class Dispatcher extends AbstractModuleDispatcher
 				['mod_inforwijzers.integration']
 			);
 
-			// The widget gives its decorative thumbnails alt=" ": a screen reader then announces the file name.
-			// Make that alt="" (WCAG 1.1.1), also for images it adds later.
+			/*
+			 * The widget renders all its HTML with one innerHTML on #id01. Change that HTML before the browser sees it:
+			 * - thumbnails get loading="lazy"; set afterwards, the downloads would already have started;
+			 * - the decorative alt=" " becomes alt="" (WCAG 1.1.1): a screen reader would announce the file name.
+			 * The first readystatechange (interactive) comes before deferred scripts run, so always before the widget.
+			 */
 			$wa->addInlineScript(
-				'document.addEventListener("DOMContentLoaded",()=>{const r=document.getElementById("id01");if(!r)return;'
-				. 'const f=()=>r.querySelectorAll("img[alt]").forEach(i=>{if(i.alt.trim()===""&&i.alt!=="")i.alt=""});'
-				. 'new MutationObserver(f).observe(r,{childList:true,subtree:true});f()});',
-				['position' => 'after'],
+				'document.addEventListener("readystatechange",()=>{const r=document.getElementById("id01");if(!r)return;'
+				. 'const d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");'
+				. 'Object.defineProperty(r,"innerHTML",{configurable:true,get(){return d.get.call(this)},set(h){d.set.call(this,String(h)'
+				. '.replace(/<img\b(?![^>]*\sloading=)/gi,\'<img loading="lazy" decoding="async"\')'
+				. '.replace(/(<img\b[^>]*\salt=)(["\'])\s+\2/gi,"$1$2$2"))}})},{once:true});',
+				['position' => 'before'],
 				[],
 				['mod_inforwijzers.integration']
 			);
