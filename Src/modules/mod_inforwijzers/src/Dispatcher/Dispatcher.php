@@ -69,6 +69,7 @@ final class Dispatcher extends AbstractModuleDispatcher
 			 * The widget renders all its HTML with one innerHTML on #id01. Change that HTML before the browser sees it:
 			 * - thumbnails get loading="lazy"; set afterwards, the downloads would already have started;
 			 * - thumbnails get the width from their ?w= and the height of their 3:2 ratio, so the page does not shift (CLS);
+			 * - thumbnails are requested with quality=80, like the news images: a third fewer bytes at the same size;
 			 * - the decorative alt=" " becomes alt="" (WCAG 1.1.1): a screen reader would announce the file name.
 			 * The first readystatechange (interactive) comes before deferred scripts run, so always before the widget.
 			 */
@@ -78,6 +79,7 @@ final class Dispatcher extends AbstractModuleDispatcher
 				. 'Object.defineProperty(r,"innerHTML",{configurable:true,get(){return d.get.call(this)},set(h){d.set.call(this,String(h)'
 				. '.replace(/<img\b(?![^>]*\sloading=)/gi,\'<img loading="lazy" decoding="async"\')'
 				. '.replace(/<img\b(?![^>]*\swidth=)(?=[^>]*\?w=(\d+))/gi,(m,w)=>`${m} width="${w}" height="${Math.round(w*2/3)}"`)'
+				. '.replace(/(<img\b[^>]*\ssrc=(["\'])[^"\']*\?w=\d+)(?=\2)/gi,"$1&amp;quality=80")'
 				. '.replace(/(<img\b[^>]*\salt=)(["\'])\s+\2/gi,"$1$2$2"))}})},{once:true});',
 				['position' => 'before'],
 				[],
