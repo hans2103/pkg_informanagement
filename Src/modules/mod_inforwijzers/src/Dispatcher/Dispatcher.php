@@ -65,10 +65,12 @@ final class Dispatcher extends AbstractModuleDispatcher
 				['mod_inforwijzers.integration']
 			);
 
-			// The widget renders all its HTML with one innerHTML on #id01. Change that HTML before the browser sees it:
-			// - thumbnails get loading="lazy"; set afterwards, the downloads would already have started;
-			// - the decorative alt=" " becomes alt="" (WCAG 1.1.1): a screen reader would announce the file name.
-			// The first readystatechange (interactive) comes before deferred scripts run, so always before the widget.
+			/*
+			 * The widget renders all its HTML with one innerHTML on #id01. Change that HTML before the browser sees it:
+			 * - thumbnails get loading="lazy"; set afterwards, the downloads would already have started;
+			 * - the decorative alt=" " becomes alt="" (WCAG 1.1.1): a screen reader would announce the file name.
+			 * The first readystatechange (interactive) comes before deferred scripts run, so always before the widget.
+			 */
 			$wa->addInlineScript(
 				'document.addEventListener("readystatechange",()=>{const r=document.getElementById("id01");if(!r)return;'
 				. 'const d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");'
