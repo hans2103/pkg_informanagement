@@ -1,10 +1,11 @@
 # InforWijzers module (mod_inforwijzers)
 
 ### History
+- 2026-12-16: thumbnails lazy via an `innerHTML` setter on `#id01`, which also replaces the MutationObserver for the alt text
 - 2026-11-25: page created when the package moved from jacc.nl to its own public repo
 
-Last updated: 2026-11-25
-Verified against: 779881a
+Last updated: 2026-12-16
+Verified against: c622349
 Covers:
 - Src/modules/mod_inforwijzers/
 
@@ -23,7 +24,7 @@ Shows Informanagement's InforWijzers (advice guides) for the office. Replaces th
 - `Dispatcher::getLayoutData()` sets `configured` only when `office_id > 0` and `code` is a GUID. Not configured: the layout shows `MOD_INFORWIJZERS_NOT_CONFIGURED` to users who may manage modules, and nothing to visitors.
 - Configured: registers on the web asset manager `CommonModals.css`, optionally the office stylesheet, and `Common/JS/Integrationjs.js` with `defer`, all from `https://cdn.informanagement.com/Content/ePrint/Assets/Accountants/`. Assets are only added on pages that render the module.
 - An inline script before the integration script sets `window.inforwijzers_url` to `https://eprint.informanagement.com/Int/AccountantOnlineTemplates?ui=<code>`.
-- An inline script after it turns `alt=" "` into `alt=""` on images in `#id01`, also for images added later (MutationObserver), so screen readers skip the decorative thumbnails (WCAG 1.1.1).
+- A second inline script before it gives `#id01` its own `innerHTML` property. The widget renders all its HTML with one `innerHTML` assignment; the setter changes that HTML first: images without `loading` get `loading="lazy" decoding="async"`, and the decorative `alt=" "` becomes `alt=""`, so screen readers skip the thumbnails (WCAG 1.1.1). It runs on the first `readystatechange` (interactive), which comes before deferred scripts; on `DOMContentLoaded` a fast response could be rendered before the setter exists. HTML added to `#id01` in another way is not changed; none of the widget's layouts does that.
 - `tmpl/default.php` renders `<div id="id01">` and `<div class="pubLdBXInfor">`: the ids and class Informanagement's script expects. A `<noscript>` text explains the module needs JavaScript.
 
 ## Content Security Policy
