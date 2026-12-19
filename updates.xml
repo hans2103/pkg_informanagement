@@ -5,6 +5,27 @@
   <description>Informanagement tax news and InforWijzers in Joomla: imports the news as articles, redirects ?im_id= links and shows the InforWijzers</description>
   <element>pkg_informanagement</element>
   <type>package</type>
+  <version>26.51.3</version>
+  <infourl title="Informanagement">https://github.com/hans2103/pkg_informanagement</infourl>
+  <downloads>
+    <downloadurl type="full" format="zip">https://github.com/hans2103/pkg_informanagement/releases/download/v26.51.3/pkg_informanagement-26.51.3.zip</downloadurl>
+  </downloads>
+  <sha512>92259b1a3e563d6c524cea6c8e3e84830ec4f280221de53d193d25edd283b78124f0473614d59819b923aff35a2d96e7f77c3903e2d3ffa49ccc6662241e1dc7</sha512>
+  <tags>
+    <tag>stable</tag>
+  </tags>
+  <maintainer>HKweb</maintainer>
+  <maintainerurl>https://hkweb.nl</maintainerurl>
+  <section>Updates</section>
+  <targetplatform name="joomla" version="(5\.([2-9]|[1-9][0-9])|6\.[0-9])"/>
+  <php_minimum>8.3.0</php_minimum>
+  <client>site</client>
+</update>
+<update>
+  <name>Informanagement</name>
+  <description>Informanagement tax news and InforWijzers in Joomla: imports the news as articles, redirects ?im_id= links and shows the InforWijzers</description>
+  <element>pkg_informanagement</element>
+  <type>package</type>
   <version>26.51.2</version>
   <infourl title="Informanagement">https://github.com/hans2103/pkg_informanagement</infourl>
   <downloads>
