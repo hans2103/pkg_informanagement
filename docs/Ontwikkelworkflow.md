@@ -36,7 +36,7 @@ bash package.sh                      # packages/{versie}/pkg_informanagement-{ve
 
 `package.sh` zonder versie stempelt niets. Installeer de zip op een testsite, of zet de extensies met `bash bin/deploy-ddev.sh` in de lokale site (rsync, geen symlinks).
 
-Testen op een DDEV-site (bijv. jacc): installeer de zip, maak een geplande taak *Informanagement-nieuws importeren* met het sjabloon van het kantoor en draai hem:
+Testen op een DDEV-site: installeer de zip, maak een geplande taak *Informanagement-nieuws importeren* met het sjabloon van het kantoor en draai hem:
 
 ```bash
 ddev exec php public_html/cli/joomla.php scheduler:run --id=<taak-id>

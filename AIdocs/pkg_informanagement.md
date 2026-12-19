@@ -1,7 +1,7 @@
 # Package (pkg_informanagement)
 
 ### History
-- 2026-11-25: page created when the package moved from jacc.nl to its own public repo
+- 2026-11-25: page created when the package moved from a site repo to its own public repo
 
 Last updated: 2026-11-25
 Verified against: 779881a
@@ -17,7 +17,7 @@ Covers:
 
 ## package.xml
 
-- `<version>` is the single source of truth (calendar versioning `YY.WW.PATCH`). Up to 1.0.2 the package lived in jacc.nl with semantic versions; 26.48.0 is the first release from this repo and installs over 1.0.x as an update.
+- `<version>` is the single source of truth (calendar versioning `YY.WW.PATCH`). Up to 1.0.2 the package lived in a site repo with semantic versions; 26.48.0 is the first release from this repo and installs over 1.0.x as an update.
 - `<files>`: `plg_task_informanagement.zip` (plugin, group task), `plg_system_informanagement.zip` (plugin, group system), `mod_inforwijzers.zip` (module, site).
 - `<blockChildUninstall>`: the extensions can only be uninstalled together, through the package.
 - `<languages folder="language">`: `pkg_informanagement.sys.ini` for en-GB and nl-NL.
