@@ -13,7 +13,7 @@ Informanagement is a Joomla package (`pkg_informanagement`) for accountancy offi
 - `plg_system_informanagement`: redirects `?im_id=` links (from Informanagement's newsletters) with a 301 to the imported article.
 - `mod_inforwijzers`: site module with the InforWijzers; their scripts load only where the module is shown.
 
-Public repo, unofficial (not made by Informanagement). First user: jacc.nl (repo `HKwebnl/jacc.nl`, which installs the package from here).
+Public repo, unofficial (not made by Informanagement).
 
 **Requirements:** Joomla 5.2+ (Joomla 6 ready), PHP 8.3+, MySQL/MariaDB.
 
@@ -88,7 +88,7 @@ Open a PR as a draft (`gh pr create --draft --base develop`), run `bash bin/ci-l
 
 ## Versioning & Release
 
-Calendar versioning `YY.WW.PATCH` (e.g. `26.48.0`; before this repo the package was 1.0.x inside jacc.nl). The single source of truth is `<version>` in `package.xml`; `package.sh {version}` stamps it into the three extension manifests and replaces `__DEPLOY_VERSION__`.
+Calendar versioning `YY.WW.PATCH` (e.g. `26.48.0`; before this repo the package was 1.0.x inside a site repo). The single source of truth is `<version>` in `package.xml`; `package.sh {version}` stamps it into the three extension manifests and replaces `__DEPLOY_VERSION__`.
 
 - `bash bin/run-release.sh` runs the release. The tag `v{version}` triggers `.github/workflows/release.yml`: GitHub Release with git-cliff notes, then `updates.xml` on main. GitHub is the update server: `package.xml` points to `https://raw.githubusercontent.com/hans2103/pkg_informanagement/main/updates.xml` and the zip downloads from the GitHub Release (`UPDATE_DOWNLOAD_BASE` empty). No own server, no secrets, no download key.
 - Details: `docs/Release en deployment procedure.md`.

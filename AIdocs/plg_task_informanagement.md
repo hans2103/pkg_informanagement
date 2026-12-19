@@ -1,7 +1,7 @@
 # Task plugin (plg_task_informanagement)
 
 ### History
-- 2026-11-25: page created when the package moved from jacc.nl to its own public repo; includes the failure threshold (`notify_after`, `FailureCounter`) from 1.0.2
+- 2026-11-25: page created when the package moved from a site repo to its own public repo; includes the failure threshold (`notify_after`, `FailureCounter`) from 1.0.2
 - 2026-11-25: the previous image is only deleted when its resolved path lies inside `images/informanagement` (`ownImage()`); image redirects are followed only to https Informanagement hosts (`downloadImage()`)
 - 2026-11-25: curl stops an image download above 8 MB (`imageHttp()`); a failed image download skips the image, not the article
 
