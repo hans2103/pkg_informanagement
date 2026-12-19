@@ -4,10 +4,10 @@
     <author>Hans Kuijpers</author>
     <authorEmail>info@hkweb.nl</authorEmail>
     <authorUrl>https://hkweb.nl</authorUrl>
-    <creationDate>2026-12-16</creationDate>
+    <creationDate>2026-12-19</creationDate>
     <copyright>(C) 2026 HKweb</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <version>26.51.2</version>
+    <version>26.51.3</version>
     <description>PLG_TASK_INFORMANAGEMENT_XML_DESCRIPTION</description>
 
     <namespace path="src">HKweb\Plugin\Task\Informanagement</namespace>
