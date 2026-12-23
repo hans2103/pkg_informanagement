@@ -3,12 +3,12 @@
 	<name>Informanagement</name>
 	<packagename>informanagement</packagename>
 	<author>Hans Kuijpers</author>
-	<creationDate>2026-12-19</creationDate>
+	<creationDate>2026-12-23</creationDate>
 	<copyright>Copyright (C) 2026 HKweb. All rights reserved.</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>info@hkweb.nl</authorEmail>
 	<authorUrl>https://hkweb.nl</authorUrl>
-	<version>26.51.4</version>
+	<version>26.52.0</version>
 	<description>PKG_INFORMANAGEMENT_XML_DESCRIPTION</description>
 	<blockChildUninstall>true</blockChildUninstall>
 
