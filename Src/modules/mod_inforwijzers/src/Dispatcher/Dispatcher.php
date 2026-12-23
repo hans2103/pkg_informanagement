@@ -76,10 +76,15 @@ final class Dispatcher extends AbstractModuleDispatcher
 			);
 
 			/*
-			 * Each preloaded stylesheet is replaced by a real one in the same place, so the cascade does not change. It has to be
-			 * a new element: a stylesheet made by the parser would hold up the deferred integration script. An onload attribute
-			 * is no option, a CSP without 'unsafe-inline' refuses it. A widget that is rendered before the styles (including
-			 * their @imports) are in stays hidden until they are, or have failed, or five seconds have passed.
+			 * Each preloaded stylesheet gets a real one right after it, so the cascade does not change. It has to be a new
+			 * element: a stylesheet made by the parser would hold up the deferred integration script. An onload attribute is no
+			 * option, a CSP without 'unsafe-inline' refuses it. A widget that is rendered before the styles (including their
+			 * @imports) are in stays hidden until they are, or have failed, or five seconds have passed.
+			 *
+			 * WebKit paints nothing while a stylesheet that applies is loading, also one added by a script. So it loads with
+			 * media="print" and applies from its load event. That goes through sheet.media: changing the media attribute makes
+			 * WebKit load the file again, with the widget unstyled in the meantime if it may not come from the cache. The
+			 * preload stays: WebKit gives up a preload that is removed while it loads, and downloads the file twice.
 			 *
 			 * The widget renders all its HTML with one innerHTML on #id01. Change that HTML before the browser sees it:
 			 * - thumbnails get loading="lazy"; set afterwards, the downloads would already have started. The first one, usually the
@@ -93,7 +98,8 @@ final class Dispatcher extends AbstractModuleDispatcher
 				'document.addEventListener("readystatechange",()=>{const r=document.getElementById("id01");if(!r)return;'
 				. 'let w=true;Promise.race([new Promise(k=>setTimeout(k,5000)),'
 				. 'Promise.all([...document.querySelectorAll("link[data-inforwijzers]")].map(l=>new Promise(k=>{'
-				. 'const n=l.cloneNode();n.rel="stylesheet";n.removeAttribute("as");n.onload=n.onerror=k;l.replaceWith(n)})))])'
+				. 'const n=l.cloneNode();n.rel="stylesheet";n.removeAttribute("as");n.media="print";'
+				. 'n.onload=n.onerror=()=>{if(n.sheet)n.sheet.media.mediaText="all";k()};l.after(n)})))])'
 				. '.then(()=>{w=false;r.style.display=""});'
 				. 'const d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");'
 				. 'Object.defineProperty(r,"innerHTML",{configurable:true,get(){return d.get.call(this)},set(h){if(w)r.style.display="none";d.set.call(this,String(h)'
